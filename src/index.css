@@ -1,0 +1,116 @@
+/* index.css
+   Global resets + design tokens (CSS variables) for the whole app.
+   Theme: "GrowMind AI" - an AI plant-care lab. Botanical greens meet
+   lab-data brights, set in an editorial serif + clean grotesque pairing.
+*/
+
+:root {
+  /* ---- Color tokens ---- */
+  --bg-paper: #f7f5ef;       /* warm paper background */
+  --bg-paper-dim: #efece2;   /* slightly deeper paper, for alt sections */
+  --forest: #16302a;         /* deep forest green - dark sections/footer */
+  --forest-soft: #1f4137;    /* lighter panel on dark sections */
+  --leaf: #3f7a5a;           /* primary brand green */
+  --leaf-deep: #2c5a41;      /* hover/deeper green */
+  --sprout: #a6e14b;         /* bioluminescent lime - AI/data accent */
+  --amber: #d98e3f;          /* warm ochre accent (CTAs, highlights) */
+  --amber-deep: #b96f28;
+  --ink: #16211c;            /* near-black green-tinted text */
+  --ink-soft: #4b5a52;       /* secondary text */
+  --mist: #dfe7de;           /* pale green-gray borders/cards */
+  --mist-deep: #c7d3c5;
+  --white: #ffffff;
+
+  /* ---- Typography tokens ---- */
+  --font-display: "Fraunces", Georgia, serif;
+  --font-body: "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  --font-mono: "IBM Plex Mono", "Courier New", monospace;
+
+  /* ---- Layout tokens ---- */
+  --max-width: 1180px;
+  --radius-sm: 8px;
+  --radius-md: 16px;
+  --radius-lg: 28px;
+  --shadow-card: 0 4px 24px rgba(22, 48, 42, 0.08);
+  --shadow-lifted: 0 12px 40px rgba(22, 48, 42, 0.14);
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  margin: 0;
+  padding: 0;
+  background-color: var(--bg-paper);
+  color: var(--ink);
+  font-family: var(--font-body);
+  font-size: 16px;
+  line-height: 1.6;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+h1, h2, h3, h4, h5 {
+  font-family: var(--font-display);
+  margin: 0;
+  color: var(--ink);
+  font-weight: 600;
+  letter-spacing: -0.01em;
+}
+
+p {
+  margin: 0;
+}
+
+a {
+  color: inherit;
+  text-decoration: none;
+}
+
+ul, ol {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+button {
+  font-family: var(--font-body);
+  cursor: pointer;
+  border: none;
+  background: none;
+}
+
+img {
+  max-width: 100%;
+  display: block;
+}
+
+input, textarea {
+  font-family: var(--font-body);
+}
+
+/* Visible keyboard focus for accessibility */
+a:focus-visible,
+button:focus-visible,
+input:focus-visible,
+textarea:focus-visible {
+  outline: 3px solid var(--sprout);
+  outline-offset: 2px;
+}
+
+/* Respect reduced-motion preference */
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  * {
+    animation-duration: 0.001ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.001ms !important;
+  }
+}
